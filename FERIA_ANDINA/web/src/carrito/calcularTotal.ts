@@ -6,6 +6,10 @@ export interface ItemCarrito {
 
 export function calcularTotal(items: ItemCarrito[]): number {
   const total = items.reduce((acumulado, item) => {
+    if (item.precio < 0) {
+      throw new Error("Precio inválido");
+    }
+
     if (item.cantidad < 0) {
       throw new Error("Cantidad inválida");
     }

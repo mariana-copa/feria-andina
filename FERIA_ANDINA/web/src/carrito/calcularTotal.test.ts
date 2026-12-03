@@ -15,4 +15,10 @@ describe("calcularTotal", () => {
       new Error("Cantidad inválida"),
     );
   });
+
+  it("lanza un error si el precio es negativo", () => {
+    expect(() => calcularTotal([{ precio: -10, cantidad: 1 }])).toThrowError(
+      new Error("Precio inválido"),
+    );
+  });
 });
